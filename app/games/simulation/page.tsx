@@ -11,65 +11,84 @@ export const metadata: Metadata = {
 
 export default function SimulationPage() {
   return (
-    <div className="min-h-screen bg-black text-[#eef3f2]">
+    <div className="min-h-screen bg-[#09090b] text-[#f4f4f5] flex flex-col">
       <LabsHeader />
 
-      <main className="py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] mb-4">
-                <Link href="/" className="text-white/55 hover:text-[#06e0da]">
+      <main className="flex-1 py-8 sm:py-12 lg:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          {/* Header & Breadcrumbs */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="min-w-0">
+              <nav
+                aria-label="Breadcrumb"
+                className="flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-400 mb-3"
+              >
+                <Link href="/" className="hover:text-[#06e0da]">
                   Labs
                 </Link>
-                <span className="text-white/30">/</span>
-                <Link href="/games" className="text-white/55 hover:text-[#bef264]">
+                <span className="text-zinc-600">/</span>
+                <Link href="/games" className="hover:text-[#bef264]">
                   Juegos
                 </Link>
-                <span className="text-white/30">/</span>
-                <span className="text-[#bef264]">Simulación</span>
-              </div>
+                <span className="text-zinc-600">/</span>
+                <span className="text-[#bef264] font-semibold">Simulación</span>
+              </nav>
 
-              <h1 className="font-h1 uppercase leading-[0.88] tracking-tight text-[clamp(3rem,7vw,5.4rem)] text-white">
+              <h1 className="font-display font-extrabold tracking-tight text-3xl sm:text-5xl text-white">
                 Simulación
               </h1>
-              <p className="mt-3 text-sm md:text-base text-[#eef3f2]/70 max-w-2xl">
-                Versión web (escritorio) exportada con Godot 4.7.2 (renderizador Compatibility / WebGL 2). Haz clic dentro de la ventana del juego una vez cargado para capturar el ratón.
+              <p className="mt-2 text-sm sm:text-base text-zinc-300 max-w-2xl">
+                Versión web de escritorio exportada con Godot 4.7.2 (WebGL 2). Una vez cargado el mundo, haz clic dentro del juego para capturar el puntero del ratón.
               </p>
             </div>
 
             <Link
               href="/games"
-              className="inline-flex items-center self-start md:self-auto px-5 py-3 border border-white/20 text-xs font-bold uppercase tracking-[0.16em] text-white/80 hover:border-[#06e0da] hover:text-[#06e0da] transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-4 py-2.5 rounded-xl border border-white/15 bg-[#141519] text-xs font-bold text-zinc-200 hover:border-[#06e0da] hover:text-[#06e0da] transition-colors shrink-0"
             >
               ← Todos los juegos
             </Link>
           </div>
 
+          {/* Responsive Game Player */}
           <SimulationPlayer />
 
-          {/* Info & Known limitations from LEEME.txt */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-            <section className="rounded-xl border border-white/12 bg-[#0b1111] p-7">
-              <h2 className="font-display text-lg font-extrabold uppercase tracking-wide text-[#06e0da] mb-4">
-                Cómo jugar y detalles técnicos
+          {/* Technical Notes & Known Limitations */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 pt-2">
+            <section className="rounded-2xl border border-white/10 bg-[#121318] p-5 sm:p-7">
+              <h2 className="font-display text-lg font-bold text-[#06e0da] mb-3.5">
+                Controles y especificaciones
               </h2>
-              <ul className="space-y-3 text-sm leading-relaxed text-[#eef3f2]/75">
-                <li>• Diseñado para <strong className="text-white">ordenador</strong> (ratón y teclado).</li>
-                <li>• Haz clic dentro del canvas del juego al iniciar para capturar el ratón.</li>
-                <li>• Exportado sin hilos (no requiere cabeceras COOP/COEP especiales).</li>
-                <li>• Peso total: ~156 MB (motor 38 MB + paquete de mundo dividido en 3 partes de 39 MB).</li>
+              <ul className="space-y-2.5 text-sm leading-relaxed text-zinc-300">
+                <li>
+                  • Optimizado para <strong className="text-white">ordenador</strong> con teclado y ratón.
+                </li>
+                <li>
+                  • Haz clic en el área del juego al terminar la carga para activar la cámara con el ratón (`Esc` libera el cursor).
+                </li>
+                <li>
+                  • Exportado sin hilos (compatible con cualquier navegador moderno sin cabeceras especiales).
+                </li>
+                <li>
+                  • Tamaño total: ~156 MB (motor 38 MB + paquete de datos en 3 partes de 39.5 MiB).
+                </li>
               </ul>
             </section>
 
-            <section className="rounded-xl border border-white/12 bg-[#0b1111] p-7">
-              <h2 className="font-display text-lg font-extrabold uppercase tracking-wide text-[#bef264] mb-4">
-                Limitaciones conocidas (versión web)
+            <section className="rounded-2xl border border-white/10 bg-[#121318] p-5 sm:p-7">
+              <h2 className="font-display text-lg font-bold text-[#bef264] mb-3.5">
+                Notas de esta versión experimental
               </h2>
-              <ul className="space-y-3 text-sm leading-relaxed text-[#eef3f2]/75">
-                <li>• Las texturas van sin compresión ETC2/ASTC, por lo que en móviles puede no cargar o ir lento.</li>
-                <li>• En el renderizador web algunos pinos y árboles pueden verse negros (pendiente de corrección).</li>
-                <li>• Las voces con IA requieren un servidor local; en la web los diálogos aparecen en pantalla («Guion sin conexión»).</li>
+              <ul className="space-y-2.5 text-sm leading-relaxed text-zinc-300">
+                <li>
+                  • Las texturas no llevan compresión móvil ETC2/ASTC, por lo que en teléfonos o tablets con poca memoria puede no iniciar.
+                </li>
+                <li>
+                  • En el renderizador WebGL 2 algunos pinos y árboles pueden mostrarse oscuros (pendiente de ajuste de shader).
+                </li>
+                <li>
+                  • Sin servidor local de voz IA, los diálogos se leen directamente en pantalla («Guion sin conexión»).
+                </li>
               </ul>
             </section>
           </div>

@@ -24,15 +24,22 @@ export default function SimulationPlayer() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-white/12 bg-[#0b1111] px-4 py-3">
-        <div className="flex items-center gap-3">
+      {/* Mobile / Small-Screen Advisory Banner */}
+      <div className="md:hidden rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-xs leading-relaxed text-amber-200">
+        <strong className="font-bold text-amber-300">Aviso para móvil:</strong>{" "}
+        Esta build WebGL 2 está pensada para <strong>ordenador</strong> (ratón + teclado y ~156 MB de RAM/datos). En teléfonos puede no cargar por memoria de texturas.
+      </div>
+
+      {/* Responsive Toolbar */}
+      <div className="rounded-xl border border-white/10 bg-[#121318] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
           <span
-            className={`h-2.5 w-2.5 rounded-full ${
+            className={`h-2.5 w-2.5 rounded-full shrink-0 ${
               started ? "bg-[#bef264]" : "bg-[#06e0da]"
             }`}
           />
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/80">
-            {started ? "Instancia WebGL 2 activa" : "Listo para iniciar · ~156 MB"}
+          <span className="font-mono text-xs text-zinc-200 truncate">
+            {started ? "Motor Godot 4.7.2 en ejecución" : "Listo para cargar · ~156 MB (3 bloques)"}
           </span>
         </div>
 
@@ -42,14 +49,14 @@ export default function SimulationPlayer() {
               <button
                 type="button"
                 onClick={handleReload}
-                className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/20 text-white/80 hover:border-[#06e0da] hover:text-[#06e0da] transition-colors cursor-pointer"
+                className="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold border border-white/15 bg-[#181a20] text-zinc-200 hover:border-[#06e0da] hover:text-[#06e0da] transition-colors cursor-pointer"
               >
                 Reiniciar
               </button>
               <button
                 type="button"
                 onClick={handleFullscreen}
-                className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-[#06e0da] text-black hover:bg-white transition-colors cursor-pointer"
+                className="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold bg-[#06e0da] text-[#09090b] hover:bg-white transition-colors cursor-pointer"
               >
                 Pantalla completa
               </button>
@@ -59,37 +66,44 @@ export default function SimulationPlayer() {
             href="/games/simulation/index.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/20 text-white/80 hover:border-[#bef264] hover:text-[#bef264] transition-colors"
+            className="flex-1 sm:flex-none text-center px-3.5 py-2 rounded-lg text-xs font-bold border border-white/15 bg-[#181a20] text-zinc-200 hover:border-[#bef264] hover:text-[#bef264] transition-colors"
           >
-            Abrir pestaña ↗
+            Abrir ventana sola ↗
           </a>
         </div>
       </div>
 
+      {/* Viewport Container: fluid auto-height before start (never clips on mobile!), 16:9 once playing */}
       <div
         ref={frameWrapRef}
-        className="relative w-full aspect-video min-h-[420px] bg-black border border-white/15 overflow-hidden"
+        className={`relative w-full rounded-2xl border border-white/15 bg-black overflow-hidden ${
+          started ? "aspect-video min-h-[260px] sm:min-h-[460px]" : ""
+        }`}
       >
         {!started ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-[radial-gradient(60%_55%_at_50%_45%,rgba(190,242,100,0.10),rgba(6,224,218,0.06)_45%,transparent_75%)]">
-            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#bef264] mb-4">
-              Godot 4.7.2 · WebGL 2 · Escritorio
+          <div className="px-5 py-10 sm:px-10 sm:py-16 lg:py-24 flex flex-col items-center justify-center text-center bg-[radial-gradient(65%_60%_at_50%_40%,rgba(190,242,100,0.12),rgba(6,224,218,0.06)_50%,transparent_80%)]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#bef264]/35 bg-[#bef264]/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#bef264] mb-4">
+              GAME-01 · Godot 4.7.2 · WebGL 2
             </span>
-            <h2 className="font-h1 uppercase text-[clamp(3rem,8vw,6rem)] leading-[0.88] text-white mb-4">
+
+            <h2 className="font-display font-black uppercase text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white mb-3">
               Simulación
             </h2>
-            <p className="max-w-md text-sm md:text-base text-[#eef3f2]/75 leading-relaxed mb-8">
-              Al pulsar el botón se descargará el motor (38 MB) y los datos del mundo en 3 partes (118 MB en total) directamente en tu navegador.
+
+            <p className="max-w-lg text-sm sm:text-base text-zinc-300 leading-relaxed mb-7">
+              Al iniciar se descargará el motor WebAssembly (38 MB) y los datos del mundo en 3 partes verificadas (118 MB en total) directamente en tu navegador.
             </p>
+
             <button
               type="button"
               onClick={() => setStarted(true)}
-              className="inline-flex items-center justify-center min-h-14 px-8 py-4 bg-[#bef264] text-black text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] hover:bg-white transition-colors cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-12 px-7 py-3.5 rounded-xl bg-[#bef264] text-[#09090b] text-sm font-extrabold hover:bg-white transition-colors cursor-pointer"
             >
               Cargar y jugar (~156 MB) →
             </button>
-            <p className="mt-5 font-mono text-[11px] text-white/50">
-              Recomendado en ordenador con Chrome, Edge o Firefox actualizados.
+
+            <p className="mt-4 font-mono text-[11px] text-zinc-400">
+              Ordenador recomendado · Chrome, Edge o Firefox con aceleración WebGL 2
             </p>
           </div>
         ) : (
@@ -99,7 +113,7 @@ export default function SimulationPlayer() {
             title="Simulación — Grolow Labs"
             allow="autoplay; fullscreen; gamepad; pointer-lock"
             allowFullScreen
-            className="w-full h-full border-0 bg-black"
+            className="w-full h-full border-0 bg-black block"
           />
         )}
       </div>

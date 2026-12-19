@@ -4,101 +4,101 @@ import LabsFilterGrid from "./components/LabsFilterGrid";
 
 export default function LabsHomePage() {
   return (
-    <div className="min-h-screen bg-black text-[#eef3f2]">
+    <div className="min-h-screen bg-[#09090b] text-[#f4f4f5] flex flex-col">
       <LabsHeader />
 
-      <main>
-        {/* ── Hero ── */}
-        <section className="home-dark border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-6 md:px-8 py-20 md:py-28">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-7">
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#bef264] mb-6">
-                  Grolow Labs · Experimentos, demos, juegos y herramientas gratis
-                </p>
+      <main className="flex-1">
+        {/* ── Hero: Distinct R&D Lab & Interactive Playground ── */}
+        <section className="labs-dots-bg border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Column */}
+              <div className="lg:col-span-7 min-w-0">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#bef264]/35 bg-[#bef264]/10 px-3.5 py-1.5 mb-5">
+                  <span className="h-2 w-2 rounded-full bg-[#bef264] animate-pulse" />
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#bef264]">
+                    Grolow Labs · R&D Abierto
+                  </span>
+                </div>
 
-                <h1 className="font-h1 uppercase leading-[0.86] tracking-tight text-[clamp(3.6rem,9.5vw,7.4rem)]">
-                  <span className="block text-white hero-line">
-                    <span className="inline-block hero-line__inner" style={{ ["--line" as string]: 0 }}>
-                      Probamos ideas
-                    </span>
-                  </span>
-                  <span className="block text-[#bef264] hero-line">
-                    <span className="inline-block hero-line__inner" style={{ ["--line" as string]: 1 }}>
-                      en público.
-                    </span>
-                  </span>
-                  <span className="block text-[#06e0da] hero-line">
-                    <span className="inline-block hero-line__inner" style={{ ["--line" as string]: 2 }}>
-                      Juega y úsalas.
-                      <span className="hero-caret" aria-hidden="true" />
-                    </span>
-                  </span>
+                <h1 className="font-display font-extrabold tracking-tight leading-[1.08] text-3xl sm:text-5xl lg:text-[3.5rem] text-white">
+                  Experimentos, demos,{" "}
+                  <span className="text-[#bef264]">juegos web</span> y{" "}
+                  <span className="text-[#06e0da]">herramientas gratis.</span>
                 </h1>
 
-                <p className="mt-8 max-w-xl text-base md:text-lg leading-relaxed text-[#eef3f2]/75">
-                  Es el laboratorio abierto de Grolow Studio. Aquí soltamos prototipos interactivos, videojuegos en el navegador, demos funcionales y utilidades gratuitas antes o fuera de los proyectos comerciales.
+                <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-300">
+                  El patio de pruebas público de Grolow Studio. Aquí publicamos prototipos jugables en el navegador, herramientas open-source como OpenWally y utilidades gratuitas para probar ideas reales sin fricción.
                 </p>
 
-                <div className="mt-10 flex flex-wrap gap-4">
+                <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                   <Link
                     href="/games/simulation"
-                    className="inline-flex items-center justify-center min-h-12 px-6 py-4 bg-[#bef264] text-black text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] hover:bg-white transition-colors"
+                    className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3.5 rounded-xl bg-[#bef264] text-[#09090b] text-sm font-extrabold hover:bg-white transition-colors"
                   >
-                    Jugar Simulación →
+                    <span>Jugar Simulación</span>
+                    <span>→</span>
                   </Link>
                   <Link
                     href="/games"
-                    className="inline-flex items-center justify-center min-h-12 px-6 py-4 border border-white/25 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.16em] hover:border-[#06e0da] hover:text-[#06e0da] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3.5 rounded-xl border border-white/15 bg-[#141519] text-white text-sm font-semibold hover:border-[#06e0da] hover:text-[#06e0da] transition-colors"
                   >
-                    Ver lista de juegos
+                    <span>Explorar juegos</span>
                   </Link>
                 </div>
               </div>
 
-              {/* Featured playable highlight */}
-              <div className="lg:col-span-5">
-                <div className="rounded-xl border border-[#bef264]/45 bg-[#0b1111] p-8 relative overflow-hidden">
-                  <div className="flex items-center justify-between gap-3 mb-6">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#bef264]">
-                      ● Destacado en Labs
+              {/* Right Column: Featured Playable Release Card */}
+              <div className="lg:col-span-5 min-w-0">
+                <div className="rounded-2xl border border-[#bef264]/35 bg-[#111217] p-5 sm:p-7 shadow-[0_24px_80px_-20px_rgba(190,242,100,0.16)]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <span className="font-mono text-xs font-bold text-[#bef264]">
+                      ● DESTACADO · GAME-01
                     </span>
-                    <span className="rounded-full bg-[#bef264] text-black px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider">
-                      Jugable
+                    <span className="rounded-full bg-[#bef264] text-[#09090b] px-3 py-1 text-[11px] font-extrabold">
+                      Jugable en navegador
                     </span>
                   </div>
 
-                  <h2 className="font-display text-4xl font-black uppercase tracking-tight text-white mb-3">
+                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2">
                     Simulación
                   </h2>
-                  <p className="text-sm leading-relaxed text-[#eef3f2]/75 mb-6">
-                    Export web en Godot 4.7.2 (WebGL 2). Optimizado en partes para cargarse directo desde <span className="font-mono text-[#06e0da]">labs.grolow.com/games/simulation</span> sin instalar nada.
+                  <p className="text-sm leading-relaxed text-zinc-300 mb-6">
+                    Exportación WebGL 2 desde Godot 4.7.2 con carga por streaming en 3 bloques para jugarse directo desde <span className="font-mono text-[#06e0da] break-all">labs.grolow.com/games/simulation</span>.
                   </p>
 
-                  <dl className="grid grid-cols-2 gap-4 py-5 border-y border-white/10 text-xs mb-6">
+                  <dl className="grid grid-cols-2 gap-3 rounded-xl border border-white/8 bg-[#090a0d] p-4 text-xs mb-6">
                     <div>
-                      <dt className="font-mono uppercase text-white/45 mb-1">Motor</dt>
-                      <dd className="font-bold text-white">Godot 4.7.2</dd>
+                      <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
+                        Motor
+                      </dt>
+                      <dd className="font-semibold text-white">Godot 4.7.2</dd>
                     </div>
                     <div>
-                      <dt className="font-mono uppercase text-white/45 mb-1">Peso web</dt>
-                      <dd className="font-bold text-white">~156 MB (stream)</dd>
+                      <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
+                        Streaming
+                      </dt>
+                      <dd className="font-semibold text-white">~156 MB</dd>
                     </div>
                     <div>
-                      <dt className="font-mono uppercase text-white/45 mb-1">Plataforma</dt>
-                      <dd className="font-bold text-white">Escritorio</dd>
+                      <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
+                        Dispositivo
+                      </dt>
+                      <dd className="font-semibold text-white">Escritorio</dd>
                     </div>
                     <div>
-                      <dt className="font-mono uppercase text-white/45 mb-1">Ruta</dt>
-                      <dd className="font-mono text-[#06e0da]">/games/simulation</dd>
+                      <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
+                        Acceso
+                      </dt>
+                      <dd className="font-semibold text-[#bef264]">Gratis · Web</dd>
                     </div>
                   </dl>
 
                   <Link
                     href="/games/simulation"
-                    className="w-full inline-flex items-center justify-center min-h-12 py-3.5 bg-[#06e0da] text-black text-xs font-extrabold uppercase tracking-[0.18em] hover:bg-white transition-colors"
+                    className="w-full inline-flex items-center justify-center min-h-11 py-3 px-5 rounded-xl bg-[#06e0da] text-[#09090b] text-xs sm:text-sm font-extrabold hover:bg-white transition-colors"
                   >
-                    Abrir reproductor →
+                    Abrir reproductor WebGL 2 →
                   </Link>
                 </div>
               </div>
@@ -106,18 +106,18 @@ export default function LabsHomePage() {
           </div>
         </section>
 
-        {/* ── Filterable Experiments & Free Tools ── */}
-        <section id="experimentos" className="home-dark py-24 md:py-28 border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="max-w-3xl mb-12">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#06e0da] mb-4">
-                Catálogo abierto
+        {/* ── Filterable Catalog ── */}
+        <section id="experimentos" className="py-16 sm:py-20 lg:py-24 border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-8 sm:mb-10">
+              <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#06e0da] mb-2.5">
+                Índice del laboratorio
               </p>
-              <h2 className="font-display font-black uppercase tracking-tight leading-[0.98] text-[clamp(2rem,5vw,4rem)] text-white">
-                Juegos, demos y herramientas
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+                Todo lo que estamos probando y liberando
               </h2>
-              <p className="mt-4 text-base md:text-lg text-[#eef3f2]/70">
-                Todo lo que estamos experimentando y liberando desde Grolow Studio.
+              <p className="mt-3 text-sm sm:text-base text-zinc-400">
+                Filtra entre videojuegos web, herramientas open-source y demos interactivas.
               </p>
             </div>
 
@@ -125,38 +125,41 @@ export default function LabsHomePage() {
           </div>
         </section>
 
-        {/* ── Cream bridge to Studio ── */}
-        <section className="home-cream py-20 md:py-24">
-          <div className="max-w-7xl mx-auto px-6 md:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#004643] mb-3">
-                ¿Quieres un producto así para tu idea?
-              </p>
-              <h2 className="font-display font-black uppercase tracking-tight text-[clamp(2rem,4.5vw,3.4rem)] leading-[0.98] text-[#0e1512]">
-                Los experimentos nacen aquí. Los productos viven en Studio.
-              </h2>
-              <p className="mt-4 text-base text-[#0e1512]/75">
-                Si buscas construir un SaaS, una herramienta interna, una aplicación o un videojuego a medida, hablemos en <span className="font-semibold text-[#004643]">studio.grolow.com</span>.
-              </p>
-            </div>
+        {/* ── Bridge Card to Grolow Studio ── */}
+        <section className="py-14 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-[#06e0da]/30 bg-gradient-to-br from-[#0e191d] via-[#0d1218] to-[#111317] p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="max-w-2xl">
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#06e0da]">
+                  Grolow Studio
+                </span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
+                  ¿Buscas construir un SaaS, app, herramienta o juego a medida?
+                </h2>
+                <p className="mt-2.5 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                  Los experimentos nacen aquí en Labs. Los productos completos para empresas y fundadores los construimos en{" "}
+                  <span className="text-white font-semibold">studio.grolow.com</span>.
+                </p>
+              </div>
 
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="https://studio.grolow.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-12 px-7 py-4 bg-[#004643] text-[#f6f1e2] text-xs font-extrabold uppercase tracking-[0.16em] hover:bg-[#002b29] transition-colors"
-              >
-                Ir a Grolow Studio ↗
-              </a>
-              <a
-                href="https://www.grolow.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-12 px-7 py-4 border border-[#0e1512]/25 text-[#0e1512] text-xs font-extrabold uppercase tracking-[0.16em] hover:border-[#004643] hover:text-[#004643] transition-colors"
-              >
-                Ver grolow.com ↗
-              </a>
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                <a
+                  href="https://studio.grolow.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center min-h-12 px-6 py-3 rounded-xl bg-[#06e0da] text-[#09090b] text-sm font-extrabold hover:bg-white transition-colors"
+                >
+                  Ir a Grolow Studio ↗
+                </a>
+                <a
+                  href="https://www.grolow.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center min-h-12 px-6 py-3 rounded-xl border border-white/15 bg-black/30 text-white text-sm font-semibold hover:border-white/40 transition-colors"
+                >
+                  grolow.com ↗
+                </a>
+              </div>
             </div>
           </div>
         </section>

@@ -1,6 +1,7 @@
 export type ExperimentCategory = "Juego" | "Demo" | "Herramienta";
 
 export type GameEntry = {
+  code: string;
   slug: string;
   title: string;
   tagline: string;
@@ -15,6 +16,7 @@ export type GameEntry = {
 };
 
 export type LabItem = {
+  code: string;
   id: string;
   category: ExperimentCategory;
   title: string;
@@ -29,35 +31,38 @@ export type LabItem = {
 
 export const GAMES: GameEntry[] = [
   {
+    code: "GAME-01",
     slug: "simulation",
     title: "Simulación",
-    tagline: "Experiencia web interactiva exportada desde Godot 4.7.2.",
+    tagline: "Experiencia 3D interactiva exportada desde Godot 4.7.2.",
     description:
-      "Corre directamente en tu navegador con WebGL 2. El paquete de datos se transmite por partes en tiempo real para cargarse rápido sin instalaciones ni descargas previas.",
+      "Corre directamente en el navegador mediante WebGL 2. El paquete de mundo se transmite en 3 bloques verificados para cargarse sin instaladores ni descargas previas.",
     status: "playable",
     statusLabel: "Jugable ahora",
     engine: "Godot 4.7.2 · WebGL 2",
     platform: "Escritorio (ratón + teclado)",
     size: "~156 MB",
     href: "/games/simulation",
-    tags: ["3D", "WebGL 2", "Godot 4", "Experimental"],
+    tags: ["3D", "WebGL 2", "Godot 4", "Streaming"],
   },
   {
+    code: "GAME-02",
     slug: "proximo-prototipo",
-    title: "Nuevo prototipo 2D/3D",
-    tagline: "Próximo experimento jugable en preparación dentro de Labs.",
+    title: "Prototipo Arcade Web",
+    tagline: "Siguiente experimento ligero pensado también para móvil y escritorio.",
     description:
-      "Espacio reservado para el próximo juego corto o demo de mecánicas que publiquemos desde Grolow Studio.",
+      "Espacio reservado para el próximo micro-juego o prueba de mecánicas que liberemos desde el laboratorio de Grolow Studio.",
     status: "upcoming",
     statusLabel: "En desarrollo",
     engine: "Godot 4 / Web",
-    platform: "Navegador",
-    tags: ["Próximamente", "Laboratorio"],
+    platform: "Móvil y escritorio",
+    tags: ["Próximamente", "Arcade", "Labs"],
   },
 ];
 
 export const LAB_ITEMS: LabItem[] = [
   {
+    code: "EXP-01",
     id: "simulation",
     category: "Juego",
     title: "Simulación",
@@ -70,42 +75,45 @@ export const LAB_ITEMS: LabItem[] = [
     meta: "Godot 4.7.2 · ~156 MB",
   },
   {
+    code: "EXP-02",
     id: "openwally",
     category: "Herramienta",
     title: "OpenWally",
     description:
-      "Experimento de automatización y asistente con IA para tareas repetitivas en escritorio y flujo diario.",
+      "Asistente y Gateway de IA local-first de Grolow Studio para automatizar tareas reales en WhatsApp, Telegram, Discord, Slack y escritorio.",
     status: "live",
     statusLabel: "Open Source",
     href: "https://github.com/warling-lopez/OpenWally",
     external: true,
-    cta: "Ver código",
-    meta: "GitHub · IA",
+    cta: "Ver en GitHub",
+    meta: "TypeScript · Local-first AI",
   },
   {
+    code: "EXP-03",
     id: "play-academias",
     category: "Demo",
     title: "PLAY Academias",
     description:
-      "Demo marca blanca de gestión para academias de béisbol: panel administrativo + vista para padres.",
+      "Demo marca blanca de gestión para academias deportivas: panel administrativo web + portal móvil para padres.",
     status: "wip",
     statusLabel: "Demo Studio",
-    href: "https://studio.grolow.com/#proyectos",
+    href: "https://studio.grolow.com/#productos",
     external: true,
     cta: "Ver en Studio",
     meta: "Web App · Multi-rol",
   },
   {
+    code: "EXP-04",
     id: "free-tools",
     category: "Herramienta",
-    title: "Utilidades web gratuitas",
+    title: "Micro-herramientas gratuitas",
     description:
-      "Mini herramientas de productividad, generadores rápidos y pruebas de interfaz que iremos liberando gratis en Labs.",
+      "Colección abierta de utilidades rápidas, generadores y experimentos web que iremos soltando gratis para desarrolladores y creadores.",
     status: "wip",
-    statusLabel: "Próximamente",
+    statusLabel: "En preparación",
     href: "https://studio.grolow.com/#contacto",
     external: true,
-    cta: "Proponer una",
+    cta: "Proponer idea",
     meta: "Web · Gratis",
   },
 ];
