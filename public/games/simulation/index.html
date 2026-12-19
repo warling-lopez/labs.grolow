@@ -31,11 +31,18 @@
 				background-color: var(--bg);
 				overflow: hidden;
 				touch-action: none;
+				-webkit-touch-callout: none;
+				-webkit-user-select: none;
+				user-select: none;
 				font-family: "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 			}
 
 			#canvas {
 				display: block;
+				touch-action: none;
+				-webkit-touch-callout: none;
+				-webkit-user-select: none;
+				user-select: none;
 			}
 
 			#canvas:focus {
@@ -172,11 +179,23 @@
 		</div>
 
 		<script>
+			// Evita que eventos táctiles disparen pointermove como si fuera ratón de escritorio
+			window.addEventListener('pointermove', function (evt) {
+				if (evt.pointerType === 'touch') {
+					evt.stopImmediatePropagation();
+				}
+			}, true);
+
 			// Ensambla index.pck desde 3 partes (< 40 MiB c/u) compatibles con GitHub y Vercel Hobby.
-			// SHA-256 original: e0c5526a1c3db00da425bf698a9c79996fa37fd3c03bd64bc9508bc6d5ec01d7
+			// SHA-256 actual: 5dc555d06151047e426320ced5a1fc89820a1495c9f22f630592e6d4c218cc22
 			(function () {
-				const PCK_PARTS = ['index.pck.part1', 'index.pck.part2', 'index.pck.part3'];
-				const PCK_TOTAL_SIZE = 124150464;
+				const ASSET_VER = '?v=20261219b';
+				const PCK_PARTS = [
+					'index.pck.part1' + ASSET_VER,
+					'index.pck.part2' + ASSET_VER,
+					'index.pck.part3' + ASSET_VER,
+				];
+				const PCK_TOTAL_SIZE = 124791144;
 				const nativeFetch = window.fetch.bind(window);
 
 				window.fetch = function (input, init) {
@@ -231,7 +250,7 @@
 			}());
 		</script>
 
-		<script src="index.js"></script>
+		<script src="index.js?v=20261219b"></script>
 		<script>
 			const GODOT_CONFIG = {
 				"args": [],
@@ -241,7 +260,7 @@
 				"executable": "index",
 				"experimentalVK": false,
 				"fileSizes": {
-					"index.pck": 124150464,
+					"index.pck": 124791144,
 					"index.wasm": 39514754
 				},
 				"focusCanvas": true,
@@ -258,7 +277,7 @@
 				const statusPercent = document.getElementById('status-percent');
 				const statusBytes = document.getElementById('status-bytes');
 				const statusNotice = document.getElementById('status-notice');
-				const TOTAL_EXPECTED = 124150464 + 39514754;
+				const TOTAL_EXPECTED = 124791144 + 39514754;
 
 				let initializing = true;
 

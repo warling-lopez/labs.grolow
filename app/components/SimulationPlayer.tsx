@@ -215,7 +215,7 @@ export default function SimulationPlayer() {
                       Jugar a pantalla completa →
                     </button>
                     <a
-                      href="/games/simulation/index.html"
+                      href="/games/simulation/index.html?v=20261219b"
                       className="w-full sm:w-auto inline-flex items-center justify-center min-h-12 px-5 py-3.5 rounded-xl border border-white/15 bg-white/5 text-zinc-200 text-xs font-bold hover:border-white/35 transition-colors"
                     >
                       Abrir canvas directo
@@ -226,7 +226,7 @@ export default function SimulationPlayer() {
                 <>
                   <iframe
                     key={reloadKey}
-                    src="/games/simulation/index.html"
+                    src="/games/simulation/index.html?v=20261219b"
                     title="Simulación — Grolow Labs"
                     allow="autoplay; fullscreen; gamepad; pointer-lock"
                     allowFullScreen
