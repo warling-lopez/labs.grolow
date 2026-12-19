@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Simulación · Grolow Labs</title>
+		<meta name="description" content="Simulación — juego web exportado desde Godot 4.7.2 (WebGL 2) en Grolow Labs.">
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+		<link rel="apple-touch-icon" href="index.apple-touch-icon.png" />
+		<style>
+			:root {
+				--bg: #000000;
+				--card: #0b1111;
+				--fg: #eef3f2;
+				--cyan: #06e0da;
+				--muted: rgba(238, 243, 242, 0.65);
+				--border: rgba(238, 243, 242, 0.14);
+			}
+
+			html, body, #canvas {
+				margin: 0;
+				padding: 0;
+				border: 0;
+				width: 100%;
+				height: 100%;
+			}
+
+			body {
+				color: var(--fg);
+				background-color: var(--bg);
+				overflow: hidden;
+				touch-action: none;
+				font-family: "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			}
+
+			#canvas {
+				display: block;
+			}
+
+			#canvas:focus {
+				outline: none;
+			}
+
+			#status {
+				position: absolute;
+				inset: 0;
+				background:
+					radial-gradient(60% 50% at 50% 45%, rgba(6, 224, 218, 0.09), transparent 70%),
+					var(--bg);
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				padding: 2rem;
+				box-sizing: border-box;
+				z-index: 10;
+			}
+
+			.loader-card {
+				width: 100%;
+				max-width: 440px;
+				background: var(--card);
+				border: 1px solid var(--border);
+				padding: 2rem 2rem 1.75rem;
+				text-align: center;
+			}
+
+			.loader-eyebrow {
+				font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+				font-size: 0.7rem;
+				letter-spacing: 0.2em;
+				text-transform: uppercase;
+				color: var(--cyan);
+				margin-bottom: 0.75rem;
+			}
+
+			.loader-title {
+				margin: 0 0 0.5rem;
+				font-size: 2rem;
+				font-weight: 800;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: #ffffff;
+			}
+
+			.loader-sub {
+				margin: 0 0 1.5rem;
+				font-size: 0.875rem;
+				line-height: 1.5;
+				color: var(--muted);
+			}
+
+			.progress-track {
+				width: 100%;
+				height: 4px;
+				background: rgba(238, 243, 242, 0.12);
+				overflow: hidden;
+				margin-bottom: 0.75rem;
+			}
+
+			#status-progress-bar {
+				width: 0%;
+				height: 100%;
+				background: var(--cyan);
+				transition: width 150ms linear;
+			}
+
+			.progress-meta {
+				display: flex;
+				justify-content: space-between;
+				font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+				font-size: 0.75rem;
+				color: var(--muted);
+			}
+
+			#status-notice {
+				display: none;
+				margin-top: 1.25rem;
+				background-color: #2c1419;
+				border: 1px solid #9b3943;
+				color: #ffdce0;
+				font-size: 0.85rem;
+				line-height: 1.5;
+				padding: 0.9rem 1rem;
+				text-align: left;
+				word-break: break-word;
+			}
+
+			.loader-tip {
+				margin-top: 1.25rem;
+				padding-top: 1rem;
+				border-top: 1px solid var(--border);
+				font-size: 0.75rem;
+				color: var(--muted);
+			}
+		</style>
+	</head>
+	<body>
+		<canvas id="canvas">
+			Tu navegador no soporta el elemento canvas (WebGL 2).
+		</canvas>
+
+		<noscript>
+			Activa JavaScript para ejecutar Simulación en el navegador.
+		</noscript>
+
+		<div id="status">
+			<div class="loader-card">
+				<div class="loader-eyebrow">Grolow Labs · WebGL 2</div>
+				<h1 class="loader-title">Simulación</h1>
+				<p class="loader-sub" id="status-text">Preparando motor y recursos…</p>
+				<div class="progress-track">
+					<div id="status-progress-bar"></div>
+				</div>
+				<div class="progress-meta">
+					<span id="status-percent">0%</span>
+					<span id="status-bytes">0 / 156 MB</span>
+				</div>
+				<div id="status-notice"></div>
+				<div class="loader-tip">
+					Pensado para ordenador. Haz clic dentro del juego al iniciar para capturar el ratón.
+				</div>
+			</div>
+		</div>
+
+		<script>
+			// Ensambla index.pck desde 3 partes (< 40 MiB c/u) compatibles con GitHub y Vercel Hobby.
+			// SHA-256 original: e0c5526a1c3db00da425bf698a9c79996fa37fd3c03bd64bc9508bc6d5ec01d7
+			(function () {
+				const PCK_PARTS = ['index.pck.part1', 'index.pck.part2', 'index.pck.part3'];
+				const PCK_TOTAL_SIZE = 124150464;
+				const nativeFetch = window.fetch.bind(window);
+
+				window.fetch = function (input, init) {
+					const rawUrl = typeof input === 'string'
+						? input
+						: (input instanceof URL ? input.href : input.url);
+					const cleanUrl = rawUrl.split('?')[0].split('#')[0];
+
+					if (cleanUrl === 'index.pck' || cleanUrl.endsWith('/index.pck')) {
+						const basePrefix = cleanUrl.slice(0, -'index.pck'.length);
+						const stream = new ReadableStream({
+							async start(controller) {
+								try {
+									for (const part of PCK_PARTS) {
+										const partRes = await nativeFetch(basePrefix + part, { credentials: 'same-origin' });
+										if (!partRes.ok) {
+											throw new Error(`No se pudo descargar ${part} (HTTP ${partRes.status})`);
+										}
+										if (!partRes.body) {
+											const buf = new Uint8Array(await partRes.arrayBuffer());
+											controller.enqueue(buf);
+											continue;
+										}
+										const reader = partRes.body.getReader();
+										while (true) {
+											const { done, value } = await reader.read();
+											if (done) break;
+											if (value && value.length) {
+												controller.enqueue(value);
+											}
+										}
+									}
+									controller.close();
+								} catch (err) {
+									controller.error(err);
+								}
+							},
+						});
+
+						return Promise.resolve(new Response(stream, {
+							status: 200,
+							statusText: 'OK',
+							headers: {
+								'Content-Type': 'application/octet-stream',
+								'Content-Length': String(PCK_TOTAL_SIZE),
+							},
+						}));
+					}
+
+					return nativeFetch(input, init);
+				};
+			}());
+		</script>
+
+		<script src="index.js"></script>
+		<script>
+			const GODOT_CONFIG = {
+				"args": [],
+				"canvasResizePolicy": 2,
+				"emscriptenPoolSize": 8,
+				"ensureCrossOriginIsolationHeaders": false,
+				"executable": "index",
+				"experimentalVK": false,
+				"fileSizes": {
+					"index.pck": 124150464,
+					"index.wasm": 39514754
+				},
+				"focusCanvas": true,
+				"gdextensionLibs": [],
+				"godotPoolSize": 4
+			};
+			const GODOT_THREADS_ENABLED = false;
+			const engine = new Engine(GODOT_CONFIG);
+
+			(function () {
+				const statusOverlay = document.getElementById('status');
+				const statusBar = document.getElementById('status-progress-bar');
+				const statusText = document.getElementById('status-text');
+				const statusPercent = document.getElementById('status-percent');
+				const statusBytes = document.getElementById('status-bytes');
+				const statusNotice = document.getElementById('status-notice');
+				const TOTAL_EXPECTED = 124150464 + 39514754;
+
+				let initializing = true;
+
+				function formatMB(bytes) {
+					return (bytes / (1024 * 1024)).toFixed(1);
+				}
+
+				function showNotice(text) {
+					statusNotice.style.display = 'block';
+					statusNotice.textContent = text;
+					statusText.textContent = 'No se pudo iniciar el juego.';
+					initializing = false;
+				}
+
+				const missing = Engine.getMissingFeatures({
+					threads: GODOT_THREADS_ENABLED,
+				});
+
+				if (missing.length !== 0) {
+					showNotice(
+						'A tu navegador le faltan funciones necesarias para ejecutar Godot WebGL 2:\n' +
+						missing.join('\n')
+					);
+					return;
+				}
+
+				statusText.textContent = 'Descargando motor y mundo…';
+				engine.startGame({
+					onProgress: function (current, total) {
+						const targetTotal = total > 0 ? total : TOTAL_EXPECTED;
+						const pct = Math.min(100, Math.max(0, Math.round((current / targetTotal) * 100)));
+						statusBar.style.width = pct + '%';
+						statusPercent.textContent = pct + '%';
+						statusBytes.textContent = formatMB(current) + ' / ' + formatMB(targetTotal) + ' MB';
+						if (pct >= 100) {
+							statusText.textContent = 'Iniciando Simulación…';
+						}
+					},
+				}).then(() => {
+					if (!initializing) return;
+					initializing = false;
+					statusOverlay.remove();
+					window.parent && window.parent.postMessage({ type: 'simulation-ready' }, '*');
+				}, (err) => {
+					console.error(err);
+					showNotice(err && err.message ? err.message : String(err));
+				});
+			}());
+		</script>
+	</body>
+</html>
