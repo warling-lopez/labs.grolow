@@ -41,7 +41,7 @@ export const GAMES: GameEntry[] = [
     statusLabel: "Jugable ahora",
     engine: "Godot 4.7.2 · WebGL 2",
     platform: "Escritorio (ratón + teclado)",
-    size: "~156 MB",
+    size: "~134 MB",
     href: "/games/simulation",
     tags: ["3D", "WebGL 2", "Godot 4", "Streaming"],
   },
@@ -72,7 +72,7 @@ export const LAB_ITEMS: LabItem[] = [
     statusLabel: "En vivo",
     href: "/games/simulation",
     cta: "Jugar ahora",
-    meta: "Godot 4.7.2 · ~156 MB",
+    meta: "Godot 4.7.2 · ~134 MB",
   },
   {
     code: "EXP-02",

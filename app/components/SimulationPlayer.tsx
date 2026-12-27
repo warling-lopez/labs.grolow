@@ -149,7 +149,7 @@ export default function SimulationPlayer() {
             {!activeImmersive && (
               <div className="md:hidden rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-xs leading-relaxed text-amber-200">
                 <strong className="font-bold text-amber-300">Modo móvil a pantalla completa:</strong>{" "}
-                Al iniciar se ocultará toda la web para aprovechar el 100% de tu pantalla. Ten presente que el juego pesa ~156 MB y está optimizado principalmente para ordenador.
+                Al iniciar se ocultará toda la web para aprovechar el 100% de tu pantalla. Ten presente que el juego pesa ~134 MB y está optimizado principalmente para ordenador.
               </div>
             )}
 
@@ -203,7 +203,7 @@ export default function SimulationPlayer() {
                   </h2>
 
                   <p className="max-w-lg text-sm sm:text-base text-zinc-300 leading-relaxed mb-7">
-                    Al pulsar jugar se quitará toda la navegación y bordes para ocupar el <strong>100% de tu pantalla</strong> mientras descarga el motor (38 MB) y el mundo (118 MB).
+                    Al pulsar jugar se quitará toda la navegación y bordes para ocupar el <strong>100% de tu pantalla</strong> mientras descarga el motor (38 MB) y el mundo (97 MB).
                   </p>
 
                   <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -215,7 +215,7 @@ export default function SimulationPlayer() {
                       Jugar a pantalla completa →
                     </button>
                     <a
-                      href="/games/simulation/index.html?v=20261219b"
+                      href="/games/simulation/index.html?v=20261227a"
                       className="w-full sm:w-auto inline-flex items-center justify-center min-h-12 px-5 py-3.5 rounded-xl border border-white/15 bg-white/5 text-zinc-200 text-xs font-bold hover:border-white/35 transition-colors"
                     >
                       Abrir canvas directo
@@ -226,7 +226,7 @@ export default function SimulationPlayer() {
                 <>
                   <iframe
                     key={reloadKey}
-                    src="/games/simulation/index.html?v=20261219b"
+                    src="/games/simulation/index.html?v=20261227a"
                     title="Simulación — Grolow Labs"
                     allow="autoplay; fullscreen; gamepad; pointer-lock"
                     allowFullScreen
@@ -338,13 +338,13 @@ export default function SimulationPlayer() {
                 </h2>
                 <ul className="space-y-2.5 text-sm leading-relaxed text-zinc-300">
                   <li>
-                    • Las texturas no llevan compresión móvil ETC2/ASTC, por lo que en teléfonos con poca memoria puede tardar en abrir o cerrarse.
+                    • Incluye texturas comprimidas para móvil y controles táctiles. En teléfonos con poca memoria aún puede tardar en abrir o cerrarse.
                   </li>
                   <li>
-                    • En el renderizador WebGL 2 algunos pinos y árboles pueden mostrarse oscuros.
+                    • Versión 0.9: diez actos, creador de personaje y conversaciones con decisiones que cambian la historia.
                   </li>
                   <li>
-                    • Sin servidor local de voz IA, los diálogos aparecen en pantalla («Guion sin conexión»).
+                    • Las voces van grabadas dentro del juego y suenan sin servidor. Escribir tu propia respuesta con IA no está disponible en la web.
                   </li>
                 </ul>
               </section>

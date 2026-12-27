@@ -10,7 +10,7 @@ Laboratorio abierto de **Grolow Studio**: experimentos públicos, demos, herrami
 
 ## Notas sobre `Simulación`
 
-El paquete `index.pck` (118.4 MB) está dividido en 3 partes (`index.pck.part1..3` de 39.5 MiB c/u) dentro de `public/games/simulation/` para cumplir el límite de 100 MB por archivo de GitHub y Vercel Hobby. `public/games/simulation/index.html` las reensambla en streaming nativo para Godot.
+El paquete `index.pck` (96.6 MB) está dividido en 3 partes (`index.pck.part1..3` de 32.2 MiB c/u) dentro de `public/games/simulation/` para cumplir el límite de 100 MB por archivo de GitHub y Vercel Hobby. `public/games/simulation/index.html` las reensambla en streaming nativo para Godot.
 
 ## Desarrollo local
 

@@ -78,7 +78,7 @@ export default function LabsHomePage() {
                       <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
                         Streaming
                       </dt>
-                      <dd className="font-semibold text-white">~156 MB</dd>
+                      <dd className="font-semibold text-white">~134 MB</dd>
                     </div>
                     <div>
                       <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
