@@ -1,0 +1,160 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { LabsFooter, LabsHeader } from "../../components/LabsShell";
+import TaoInvite, { TAO_GAME_URL } from "../../components/TaoInvite";
+
+const description =
+  "Duelos privados y cooperativo de 2 a 4 jugadores en el navegador. Crea una sala, comparte el enlace y pelea en la Isla del Loto.";
+
+export const metadata: Metadata = {
+  title: "El Libro del Tao: La Isla",
+  description,
+  alternates: { canonical: "/games/tao" },
+  openGraph: {
+    title: "El Libro del Tao: La Isla",
+    description,
+    url: "/games/tao",
+    images: ["/games/tao/jugar/arte/isla.jpg"],
+  },
+};
+
+const MODES = [
+  {
+    title: "Duelo privado",
+    players: "2 a 4 jugadores",
+    text: "Dos juegan uno contra uno, tres pelean todos contra todos y cuatro se reparten en dos equipos.",
+  },
+  {
+    title: "Cooperativo",
+    players: "2 a 4 jugadores",
+    text: "El grupo se enfrenta a un jefe compartido. Su vida aumenta con cada compañero.",
+  },
+  {
+    title: "En solitario",
+    players: "1 jugador",
+    text: "Cuatro santuarios, cada uno con su jefe y sus guardianes.",
+  },
+];
+
+const STEPS = [
+  "Abre el juego, entra en Duelo privado o Cooperativo y elige guerrero.",
+  "Pulsa Crear sala y después Copiar invitación. Manda el enlace a tus amigos.",
+  "Cuando aparezcan todos en la lista, el anfitrión inicia el combate.",
+];
+
+const CONTROLS = [
+  ["Moverse", "WASD o flechas"],
+  ["Combo", "F o clic izquierdo"],
+  ["Técnica 1", "1 o J"],
+  ["Técnica 2 y sustitución", "2, K o clic derecho"],
+  ["Definitiva en armonía", "3 o Q"],
+  ["Impulso", "Mayús o E"],
+  ["Salto doble", "Espacio dos veces"],
+  ["Cambiar objetivo", "Tab"],
+  ["Cámara libre", "P"],
+  ["Liberar el cursor", "Esc"],
+];
+
+export default function TaoPage() {
+  return (
+    <div className="min-h-screen bg-[#09090b] text-[#f4f4f5] flex flex-col">
+      <LabsHeader />
+
+      <main className="flex-1">
+        <section className="relative isolate overflow-hidden border-b border-white/10">
+          <Image
+            src="/games/tao/jugar/arte/isla.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="-z-20 object-cover object-[70%_40%]"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#09090b] via-[#09090b]/80 to-[#09090b]/45 lg:bg-gradient-to-r lg:from-[#09090b] lg:via-[#09090b]/85 lg:to-transparent" />
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div className="max-w-xl">
+              <h1 className="font-display font-extrabold tracking-tight leading-[1.05] text-4xl sm:text-6xl text-white">
+                El Libro del Tao
+                <span className="block text-2xl sm:text-3xl text-[#bef264] mt-2">La Isla</span>
+              </h1>
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-zinc-200">
+                Combate de tinta y equilibrio para jugar con tus amigos. Crea una sala, comparte el enlace y entren de 2 a 4 jugadores, sin instalar nada.
+              </p>
+
+              <a
+                href={TAO_GAME_URL}
+                target="_blank"
+                className="mt-8 inline-flex w-full sm:w-auto items-center justify-center min-h-12 px-8 py-3.5 rounded-xl bg-[#bef264] text-[#09090b] text-sm font-extrabold hover:bg-white transition-colors"
+              >
+                Jugar en pestaña nueva ↗
+              </a>
+
+              <div className="mt-8 rounded-2xl border border-white/15 bg-[#0b0c10]/85 p-5">
+                <h2 className="text-sm font-bold text-white mb-3">¿Te invitaron a una sala?</h2>
+                <TaoInvite />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-14 sm:space-y-20">
+          <section>
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight mb-7">
+              Tres formas de jugar
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {MODES.map((m) => (
+                <article key={m.title} className="labs-card rounded-2xl p-6">
+                  <p className="font-mono text-xs text-[#06e0da] mb-2">{m.players}</p>
+                  <h3 className="font-display text-xl font-bold text-white mb-2">{m.title}</h3>
+                  <p className="text-sm leading-relaxed text-zinc-300">{m.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+            <div>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight mb-6">
+                Cómo jugar con amigos
+              </h2>
+              <ol className="space-y-4">
+                {STEPS.map((step, i) => (
+                  <li key={step} className="flex gap-4 text-sm sm:text-base leading-relaxed text-zinc-300">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#bef264]/15 border border-[#bef264]/40 font-mono text-sm font-bold text-[#bef264]">
+                      {i + 1}
+                    </span>
+                    <span className="pt-0.5">{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 text-sm leading-relaxed text-zinc-400">
+                Los jugadores se conectan directamente entre sí, así que juega con gente que conozcas. El anfitrión debe mantener su pestaña abierta y a la vista. Algunas redes de oficina o escuela pueden bloquear la conexión.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight mb-6">
+                Controles
+              </h2>
+              <dl className="rounded-2xl border border-white/10 bg-[#121318] divide-y divide-white/8">
+                {CONTROLS.map(([action, keys]) => (
+                  <div key={action} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
+                    <dt className="text-zinc-300">{action}</dt>
+                    <dd className="font-mono text-xs text-white text-right">{keys}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+                Se juega mejor en computadora. En el teléfono aparecen botones táctiles, todavía en prueba.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <LabsFooter />
+    </div>
+  );
+}

@@ -9,7 +9,8 @@ export function LabsHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const isGames = pathname?.startsWith("/games");
+  const isTao = pathname?.startsWith("/games/tao");
+  const isGames = pathname?.startsWith("/games") && !isTao;
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-xl">
@@ -49,6 +50,14 @@ export function LabsHeader() {
             }`}
           >
             Juegos
+          </Link>
+          <Link
+            href="/games/tao"
+            className={`transition-colors ${
+              isTao ? "text-[#bef264]" : "hover:text-white"
+            }`}
+          >
+            Libro del Tao
           </Link>
           <a
             href="https://github.com/warling-lopez/OpenWally"
@@ -116,6 +125,13 @@ export function LabsHeader() {
             className="flex items-center min-h-11 px-3 rounded-lg text-sm font-semibold text-zinc-100 hover:bg-white/5"
           >
             Lista de juegos
+          </Link>
+          <Link
+            href="/games/tao"
+            onClick={() => setMenuOpen(false)}
+            className="flex items-center min-h-11 px-3 rounded-lg text-sm font-semibold text-zinc-100 hover:bg-white/5"
+          >
+            Libro del Tao · Multijugador
           </Link>
           <a
             href="https://github.com/warling-lopez/OpenWally"
@@ -196,6 +212,11 @@ export function LabsFooter() {
               <li>
                 <Link href="/games/simulation" className="hover:text-[#bef264] transition-colors">
                   Simulación (WebGL 2)
+                </Link>
+              </li>
+              <li>
+                <Link href="/games/tao" className="hover:text-[#bef264] transition-colors">
+                  El Libro del Tao (multijugador)
                 </Link>
               </li>
             </ul>

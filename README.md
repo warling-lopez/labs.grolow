@@ -7,6 +7,11 @@ Laboratorio abierto de **Grolow Studio**: experimentos públicos, demos, herrami
 - `/` — Portada de Grolow Labs y catálogo filtrable de experimentos
 - `/games` — Lista de juegos y prototipos
 - `/games/simulation` — Reproductor web de **Simulación** (Godot 4.7.2 / WebGL 2)
+- `/games/tao` — **El Libro del Tao: La Isla**, multijugador de 2 a 4 (Babylon.js / WebRTC)
+
+## Notas sobre `El Libro del Tao`
+
+`public/games/tao/jugar/` es la salida de `npm run build:labs` del proyecto TAO. En esa compilación todas las salas son directas entre navegadores (PeerJS), porque Labs no tiene servidor de salas, y la invitación copia un enlace con `?sala=`.
 
 ## Notas sobre `Simulación`
 

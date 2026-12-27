@@ -47,6 +47,20 @@ export const GAMES: GameEntry[] = [
   },
   {
     code: "GAME-02",
+    slug: "tao",
+    title: "El Libro del Tao: La Isla",
+    tagline: "Combate multijugador de tinta y equilibrio para 2 a 4 amigos.",
+    description:
+      "Crea una sala privada, comparte el enlace y elige: duelo entre amigos o cooperativo contra un jefe. También se puede jugar en solitario en cuatro santuarios.",
+    status: "playable",
+    statusLabel: "Jugable ahora",
+    engine: "Babylon.js · WebGL 2",
+    platform: "Escritorio · táctil en prueba",
+    href: "/games/tao",
+    tags: ["Multijugador", "Cooperativo", "PvP", "3D"],
+  },
+  {
+    code: "GAME-03",
     slug: "proximo-prototipo",
     title: "Prototipo Arcade Web",
     tagline: "Siguiente experimento ligero pensado también para móvil y escritorio.",
@@ -73,6 +87,19 @@ export const LAB_ITEMS: LabItem[] = [
     href: "/games/simulation",
     cta: "Jugar ahora",
     meta: "Godot 4.7.2 · ~134 MB",
+  },
+  {
+    code: "EXP-05",
+    id: "tao",
+    category: "Juego",
+    title: "El Libro del Tao: La Isla",
+    description:
+      "Duelos privados y cooperativo de 2 a 4 jugadores. Crea una sala, comparte el enlace y pelea con tus amigos sin instalar nada.",
+    status: "live",
+    statusLabel: "En vivo",
+    href: "/games/tao",
+    cta: "Jugar con amigos",
+    meta: "Babylon.js · Multijugador",
   },
   {
     code: "EXP-02",
