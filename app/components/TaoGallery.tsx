@@ -4,14 +4,14 @@ import { useState } from "react";
 import Image from "next/image";
 
 const SHOTS = [
-  { file: "cooperativo", title: "Cooperativo de tres contra el Guardián Acorazado de Jade" },
-  { file: "bola-de-ceniza", title: "El Verdugo lanza su Gran Bola de Ceniza" },
-  { file: "remolino", title: "Remolino de la Marea Blanca contra el General de las Mil Hojas" },
-  { file: "cien-tajos", title: "Ejecución de Cien Tajos contra la Dama del Loto Inmortal" },
-  { file: "sabio", title: "El Sabio de la Máscara Blanca, jefe final" },
-  { file: "sello-bagua", title: "El Erudito abre el Gran Sello Bagua" },
-  { file: "guerreros", title: "Tres guerreros para elegir" },
-  { file: "grimorio", title: "El grimorio, donde eliges tus técnicas" },
+  { file: "cooperativo", title: "Bastión del Sello Bagua: tres jugadores contra el Guardián Acorazado de Jade" },
+  { file: "mundo-cielo", title: "Ruinas del Cielo Partido: una oleada en la nieve" },
+  { file: "mundo-claustro", title: "Claustro de las Mil Hojas: pelea bajo la luna" },
+  { file: "mundo-loto", title: "Altar del Loto Inmortal: pociones y enemigos por toda la isla" },
+  { file: "mundo-volcan", title: "Bastión del Sello Bagua: el cráter del volcán" },
+  { file: "jefe-hojas", title: "El General de las Mil Hojas" },
+  { file: "jefe-sabio", title: "El Sabio de la Máscara Blanca" },
+  { file: "guerreros", title: "Elige guerrero, mundo y nombre" },
 ];
 
 const src = (file: string) => `/games/tao/capturas/${file}.webp`;

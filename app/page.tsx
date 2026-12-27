@@ -66,7 +66,7 @@ export default function LabsHomePage() {
                     />
                   </div>
                   <div className="grid grid-cols-3 gap-1 pt-1">
-                    {["bola-de-ceniza", "remolino", "cien-tajos"].map((shot) => (
+                    {["mundo-cielo", "mundo-claustro", "mundo-loto"].map((shot) => (
                       <div key={shot} className="relative aspect-video">
                         <Image
                           src={`/games/tao/capturas/${shot}.webp`}

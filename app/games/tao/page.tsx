@@ -28,17 +28,17 @@ const MODES = [
   {
     title: "Cooperativo",
     players: "2 a 4 jugadores",
-    text: "El grupo se enfrenta a un jefe compartido. Su vida aumenta con cada compañero.",
+    text: "Cuatro oleadas de enemigos, cada vez más grandes según cuántos sean, y al final los jefes.",
   },
   {
     title: "En solitario",
     players: "1 jugador",
-    text: "Cuatro santuarios, cada uno con su jefe y sus guardianes.",
+    text: "Cuatro mundos distintos, con sus oleadas y su jefe.",
   },
 ];
 
 const STEPS = [
-  "Abre el juego, entra en Duelo privado o Cooperativo, pon tu nombre y elige guerrero.",
+  "Abre el juego, entra en Duelo privado o Cooperativo, pon tu nombre y elige guerrero y mundo.",
   "Pulsa Crear sala y después Copiar invitación. Manda el enlace a tus amigos.",
   "Cuando aparezcan todos en la lista, el anfitrión inicia el combate.",
 ];
