@@ -120,11 +120,11 @@ export default function SimulationPlayer() {
                     Labs
                   </Link>
                   <span className="text-zinc-600">/</span>
-                  <Link href="/games" className="hover:text-[#bef264]">
+                  <Link href="/games" className="hover:text-[#06e0da]">
                     Juegos
                   </Link>
                   <span className="text-zinc-600">/</span>
-                  <span className="text-[#bef264] font-semibold">Simulación</span>
+                  <span className="text-[#06e0da] font-semibold">Simulación</span>
                 </nav>
 
                 <h1 className="font-display font-extrabold tracking-tight text-3xl sm:text-5xl text-white">
@@ -157,7 +157,7 @@ export default function SimulationPlayer() {
             {started && !activeImmersive && (
               <div className="rounded-xl border border-white/10 bg-[#121318] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#bef264]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#06e0da]" />
                   <span className="font-mono text-xs text-zinc-200">
                     Juego en pausa/ventana · Vuelve a pantalla completa sin recargar
                   </span>
@@ -166,7 +166,7 @@ export default function SimulationPlayer() {
                   <button
                     type="button"
                     onClick={handleStartImmersive}
-                    className="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-extrabold bg-[#bef264] text-[#09090b] hover:bg-white transition-colors cursor-pointer"
+                    className="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-extrabold bg-[#06e0da] text-[#09090b] hover:bg-white transition-colors cursor-pointer"
                   >
                     Pantalla completa total ⛶
                   </button>
@@ -193,8 +193,8 @@ export default function SimulationPlayer() {
               }
             >
               {!started ? (
-                <div className="px-5 py-10 sm:px-10 sm:py-16 lg:py-24 flex flex-col items-center justify-center text-center bg-[radial-gradient(65%_60%_at_50%_40%,rgba(190,242,100,0.12),rgba(6,224,218,0.06)_50%,transparent_80%)]">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#bef264]/35 bg-[#bef264]/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#bef264] mb-4">
+                <div className="px-5 py-10 sm:px-10 sm:py-16 lg:py-24 flex flex-col items-center justify-center text-center bg-[radial-gradient(65%_60%_at_50%_40%,rgba(6,224,218,0.12),rgba(6,224,218,0.06)_50%,transparent_80%)]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#06e0da]/35 bg-[#06e0da]/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#06e0da] mb-4">
                     GAME-01 · Godot 4.7.2 · WebGL 2
                   </span>
 
@@ -210,7 +210,7 @@ export default function SimulationPlayer() {
                     <button
                       type="button"
                       onClick={handleStartImmersive}
-                      className="w-full sm:w-auto inline-flex items-center justify-center min-h-12 px-7 py-3.5 rounded-xl bg-[#bef264] text-[#09090b] text-sm font-extrabold hover:bg-white transition-colors cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center min-h-12 px-7 py-3.5 rounded-xl bg-[#06e0da] text-[#09090b] text-sm font-extrabold hover:bg-white transition-colors cursor-pointer"
                     >
                       Jugar a pantalla completa →
                     </button>
@@ -333,7 +333,7 @@ export default function SimulationPlayer() {
               </section>
 
               <section className="rounded-2xl border border-white/10 bg-[#121318] p-5 sm:p-7">
-                <h2 className="font-display text-lg font-bold text-[#bef264] mb-3.5">
+                <h2 className="font-display text-lg font-bold text-[#06e0da] mb-3.5">
                   Notas de esta versión experimental
                 </h2>
                 <ul className="space-y-2.5 text-sm leading-relaxed text-zinc-300">

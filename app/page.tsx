@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { LabsFooter, LabsHeader } from "./components/LabsShell";
 import LabsFilterGrid from "./components/LabsFilterGrid";
@@ -13,17 +14,17 @@ export default function LabsHomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Column */}
-              <div className="lg:col-span-7 min-w-0">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#bef264]/35 bg-[#bef264]/10 px-3.5 py-1.5 mb-5">
-                  <span className="h-2 w-2 rounded-full bg-[#bef264] animate-pulse" />
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#bef264]">
+              <div className="lg:col-span-6 min-w-0">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#06e0da]/35 bg-[#06e0da]/10 px-3.5 py-1.5 mb-5">
+                  <span className="h-2 w-2 rounded-full bg-[#06e0da] animate-pulse" />
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#06e0da]">
                     Grolow Labs · R&D Abierto
                   </span>
                 </div>
 
                 <h1 className="font-display font-extrabold tracking-tight leading-[1.08] text-3xl sm:text-5xl lg:text-[3.5rem] text-white">
                   Experimentos, demos,{" "}
-                  <span className="text-[#bef264]">juegos web</span> y{" "}
+                  <span className="text-[#06e0da]">juegos web</span> y{" "}
                   <span className="text-[#06e0da]">herramientas gratis.</span>
                 </h1>
 
@@ -33,10 +34,10 @@ export default function LabsHomePage() {
 
                 <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                   <Link
-                    href="/games/simulation"
-                    className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3.5 rounded-xl bg-[#bef264] text-[#09090b] text-sm font-extrabold hover:bg-white transition-colors"
+                    href="/games/tao"
+                    className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3.5 rounded-xl bg-[#06e0da] text-[#09090b] text-sm font-extrabold hover:bg-white transition-colors"
                   >
-                    <span>Jugar Simulación</span>
+                    <span>Jugar El Libro del Tao</span>
                     <span>→</span>
                   </Link>
                   <Link
@@ -48,59 +49,50 @@ export default function LabsHomePage() {
                 </div>
               </div>
 
-              {/* Right Column: Featured Playable Release Card */}
-              <div className="lg:col-span-5 min-w-0">
-                <div className="rounded-2xl border border-[#bef264]/35 bg-[#111217] p-5 sm:p-7 shadow-[0_24px_80px_-20px_rgba(190,242,100,0.16)]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                    <span className="font-mono text-xs font-bold text-[#bef264]">
-                      ● DESTACADO · GAME-01
-                    </span>
-                    <span className="rounded-full bg-[#bef264] text-[#09090b] px-3 py-1 text-[11px] font-extrabold">
-                      Jugable en navegador
+              {/* Right Column: Featured Game */}
+              <div className="lg:col-span-6 min-w-0">
+                <Link
+                  href="/games/tao"
+                  className="group block overflow-hidden rounded-2xl border border-[#06e0da]/35 bg-[#111217] shadow-[0_24px_80px_-20px_rgba(6,224,218,0.35)] hover:border-[#06e0da] transition-colors"
+                >
+                  <div className="relative aspect-video">
+                    <Image
+                      src="/games/tao/capturas/cooperativo.webp"
+                      alt="Tres jugadores pelean contra el Guardián Acorazado de Jade"
+                      fill
+                      preload
+                      sizes="(min-width: 1024px) 600px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="grid grid-cols-3 gap-1 pt-1">
+                    {["bola-de-ceniza", "remolino", "cien-tajos"].map((shot) => (
+                      <div key={shot} className="relative aspect-video">
+                        <Image
+                          src={`/games/tao/capturas/${shot}.webp`}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 200px, 33vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <p className="font-mono text-xs font-bold text-[#06e0da] mb-2">
+                      Nuevo · Multijugador de 2 a 4
+                    </p>
+                    <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                      El Libro del Tao: La Isla
+                    </h2>
+                    <p className="text-sm leading-relaxed text-zinc-300">
+                      Duelos entre amigos o todos contra un jefe. Se juega gratis en el navegador.
+                    </p>
+                    <span className="mt-5 flex w-full items-center justify-center min-h-11 rounded-xl bg-[#06e0da] text-[#09090b] text-sm font-extrabold group-hover:bg-white transition-colors">
+                      Ver y jugar →
                     </span>
                   </div>
-
-                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2">
-                    Simulación
-                  </h2>
-                  <p className="text-sm leading-relaxed text-zinc-300 mb-6">
-                    Exportación WebGL 2 desde Godot 4.7.2 con carga por streaming en 3 bloques para jugarse directo desde <span className="font-mono text-[#06e0da] break-all">labs.grolow.com/games/simulation</span>.
-                  </p>
-
-                  <dl className="grid grid-cols-2 gap-3 rounded-xl border border-white/8 bg-[#090a0d] p-4 text-xs mb-6">
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
-                        Motor
-                      </dt>
-                      <dd className="font-semibold text-white">Godot 4.7.2</dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
-                        Streaming
-                      </dt>
-                      <dd className="font-semibold text-white">~134 MB</dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
-                        Dispositivo
-                      </dt>
-                      <dd className="font-semibold text-white">Escritorio</dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase text-zinc-500 mb-0.5">
-                        Acceso
-                      </dt>
-                      <dd className="font-semibold text-[#bef264]">Gratis · Web</dd>
-                    </div>
-                  </dl>
-
-                  <Link
-                    href="/games/simulation"
-                    className="w-full inline-flex items-center justify-center min-h-11 py-3 px-5 rounded-xl bg-[#06e0da] text-[#09090b] text-xs sm:text-sm font-extrabold hover:bg-white transition-colors"
-                  >
-                    Abrir reproductor WebGL 2 →
-                  </Link>
-                </div>
+                </Link>
               </div>
             </div>
           </div>

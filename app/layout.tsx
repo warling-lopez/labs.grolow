@@ -62,7 +62,7 @@ export default function RootLayout({
       lang="es"
       className={`${body.variable} ${heading.variable} ${heroH1.variable} ${brandFace.variable}`}
     >
-      <body className="antialiased bg-black text-[#eef3f2] selection:bg-[#bef264] selection:text-black">
+      <body className="antialiased bg-black text-[#eef3f2] selection:bg-[#06e0da] selection:text-black">
         {children}
       </body>
     </html>

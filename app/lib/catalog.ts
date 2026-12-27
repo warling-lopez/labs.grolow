@@ -12,6 +12,7 @@ export type GameEntry = {
   platform: string;
   size?: string;
   href?: string;
+  image?: string;
   tags: string[];
 };
 
@@ -31,6 +32,21 @@ export type LabItem = {
 
 export const GAMES: GameEntry[] = [
   {
+    code: "GAME-02",
+    slug: "tao",
+    image: "/games/tao/capturas/cooperativo.webp",
+    title: "El Libro del Tao: La Isla",
+    tagline: "Combate multijugador de tinta y equilibrio para 2 a 4 amigos.",
+    description:
+      "Crea una sala privada, comparte el enlace y elige: duelo entre amigos o cooperativo contra un jefe. También se puede jugar en solitario en cuatro santuarios.",
+    status: "playable",
+    statusLabel: "Jugable ahora",
+    engine: "Babylon.js · WebGL 2",
+    platform: "Escritorio · táctil en prueba",
+    href: "/games/tao",
+    tags: ["Multijugador", "Cooperativo", "PvP", "3D"],
+  },
+  {
     code: "GAME-01",
     slug: "simulation",
     title: "Simulación",
@@ -44,20 +60,6 @@ export const GAMES: GameEntry[] = [
     size: "~134 MB",
     href: "/games/simulation",
     tags: ["3D", "WebGL 2", "Godot 4", "Streaming"],
-  },
-  {
-    code: "GAME-02",
-    slug: "tao",
-    title: "El Libro del Tao: La Isla",
-    tagline: "Combate multijugador de tinta y equilibrio para 2 a 4 amigos.",
-    description:
-      "Crea una sala privada, comparte el enlace y elige: duelo entre amigos o cooperativo contra un jefe. También se puede jugar en solitario en cuatro santuarios.",
-    status: "playable",
-    statusLabel: "Jugable ahora",
-    engine: "Babylon.js · WebGL 2",
-    platform: "Escritorio · táctil en prueba",
-    href: "/games/tao",
-    tags: ["Multijugador", "Cooperativo", "PvP", "3D"],
   },
   {
     code: "GAME-03",
@@ -76,19 +78,6 @@ export const GAMES: GameEntry[] = [
 
 export const LAB_ITEMS: LabItem[] = [
   {
-    code: "EXP-01",
-    id: "simulation",
-    category: "Juego",
-    title: "Simulación",
-    description:
-      "Nuestro primer juego web publicado en Labs. Exportado en Godot 4.7.2 (WebGL 2) con carga fragmentada por streaming.",
-    status: "live",
-    statusLabel: "En vivo",
-    href: "/games/simulation",
-    cta: "Jugar ahora",
-    meta: "Godot 4.7.2 · ~134 MB",
-  },
-  {
     code: "EXP-05",
     id: "tao",
     category: "Juego",
@@ -100,6 +89,19 @@ export const LAB_ITEMS: LabItem[] = [
     href: "/games/tao",
     cta: "Jugar con amigos",
     meta: "Babylon.js · Multijugador",
+  },
+  {
+    code: "EXP-01",
+    id: "simulation",
+    category: "Juego",
+    title: "Simulación",
+    description:
+      "Nuestro primer juego web publicado en Labs. Exportado en Godot 4.7.2 (WebGL 2) con carga fragmentada por streaming.",
+    status: "live",
+    statusLabel: "En vivo",
+    href: "/games/simulation",
+    cta: "Jugar ahora",
+    meta: "Godot 4.7.2 · ~134 MB",
   },
   {
     code: "EXP-02",

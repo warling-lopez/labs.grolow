@@ -28,7 +28,7 @@ export function LabsHeader() {
           />
           <div className="flex items-baseline gap-1.5 truncate">
             <Brand className="text-lg sm:text-xl leading-none" />
-            <span className="rounded-md bg-[#bef264]/15 border border-[#bef264]/40 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#bef264]">
+            <span className="rounded-md bg-[#06e0da]/15 border border-[#06e0da]/40 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#06e0da]">
               Labs
             </span>
           </div>
@@ -38,7 +38,7 @@ export function LabsHeader() {
           <Link
             href="/"
             className={`transition-colors ${
-              pathname === "/" ? "text-[#bef264]" : "hover:text-white"
+              pathname === "/" ? "text-[#06e0da]" : "hover:text-white"
             }`}
           >
             Experimentos
@@ -46,7 +46,7 @@ export function LabsHeader() {
           <Link
             href="/games"
             className={`transition-colors ${
-              isGames ? "text-[#bef264]" : "hover:text-white"
+              isGames ? "text-[#06e0da]" : "hover:text-white"
             }`}
           >
             Juegos
@@ -54,7 +54,7 @@ export function LabsHeader() {
           <Link
             href="/games/tao"
             className={`transition-colors ${
-              isTao ? "text-[#bef264]" : "hover:text-white"
+              isTao ? "text-[#06e0da]" : "hover:text-white"
             }`}
           >
             Libro del Tao
@@ -79,10 +79,10 @@ export function LabsHeader() {
 
         <div className="flex items-center gap-2 shrink-0">
           <Link
-            href="/games/simulation"
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#bef264] text-[#09090b] text-xs font-extrabold px-4 min-h-10 hover:bg-white transition-colors whitespace-nowrap"
+            href="/games/tao"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#06e0da] text-[#09090b] text-xs font-extrabold px-4 min-h-10 hover:bg-white transition-colors whitespace-nowrap"
           >
-            Jugar Simulación
+            Jugar Libro del Tao
           </Link>
 
           <button
@@ -155,11 +155,11 @@ export function LabsHeader() {
           </a>
           <div className="pt-2">
             <Link
-              href="/games/simulation"
+              href="/games/tao"
               onClick={() => setMenuOpen(false)}
-              className="flex w-full items-center justify-center min-h-11 rounded-lg bg-[#bef264] text-[#09090b] text-sm font-extrabold"
+              className="flex w-full items-center justify-center min-h-11 rounded-lg bg-[#06e0da] text-[#09090b] text-sm font-extrabold"
             >
-              Jugar Simulación →
+              Jugar Libro del Tao →
             </Link>
           </div>
         </div>
@@ -184,7 +184,7 @@ export function LabsFooter() {
               />
               <div className="flex items-baseline gap-1.5">
                 <Brand className="text-lg text-white" />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#bef264]">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#06e0da]">
                   Labs
                 </span>
               </div>
@@ -200,22 +200,22 @@ export function LabsFooter() {
             </h3>
             <ul className="space-y-2 text-sm text-zinc-400">
               <li>
-                <Link href="/" className="hover:text-[#bef264] transition-colors">
+                <Link href="/" className="hover:text-[#06e0da] transition-colors">
                   Experimentos
                 </Link>
               </li>
               <li>
-                <Link href="/games" className="hover:text-[#bef264] transition-colors">
+                <Link href="/games" className="hover:text-[#06e0da] transition-colors">
                   Catálogo de juegos
                 </Link>
               </li>
               <li>
-                <Link href="/games/simulation" className="hover:text-[#bef264] transition-colors">
+                <Link href="/games/simulation" className="hover:text-[#06e0da] transition-colors">
                   Simulación (WebGL 2)
                 </Link>
               </li>
               <li>
-                <Link href="/games/tao" className="hover:text-[#bef264] transition-colors">
+                <Link href="/games/tao" className="hover:text-[#06e0da] transition-colors">
                   El Libro del Tao (multijugador)
                 </Link>
               </li>

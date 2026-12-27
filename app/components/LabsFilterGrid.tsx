@@ -37,7 +37,7 @@ export default function LabsFilterGrid() {
               onClick={() => setFilter(cat)}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-colors cursor-pointer ${
                 active
-                  ? "border-[#bef264] bg-[#bef264] text-[#09090b]"
+                  ? "border-[#06e0da] bg-[#06e0da] text-[#09090b]"
                   : "border-white/12 bg-[#141519] text-zinc-300 hover:border-white/30 hover:text-white"
               }`}
             >
@@ -75,13 +75,13 @@ export default function LabsFilterGrid() {
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
                     item.status === "live"
-                      ? "bg-[#bef264]/15 text-[#bef264] border border-[#bef264]/35"
+                      ? "bg-[#06e0da]/15 text-[#06e0da] border border-[#06e0da]/35"
                       : "bg-white/5 text-zinc-400 border border-white/12"
                   }`}
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      item.status === "live" ? "bg-[#bef264]" : "bg-zinc-500"
+                      item.status === "live" ? "bg-[#06e0da]" : "bg-zinc-500"
                     }`}
                   />
                   {item.statusLabel}
@@ -111,7 +111,7 @@ export default function LabsFilterGrid() {
               ) : (
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#bef264] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#06e0da] hover:text-white transition-colors"
                 >
                   <span>{item.cta}</span>
                   <span>→</span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LabsFooter, LabsHeader } from "../../components/LabsShell";
+import TaoGallery from "../../components/TaoGallery";
 import TaoInvite, { TAO_GAME_URL } from "../../components/TaoInvite";
 
 const description =
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     title: "El Libro del Tao: La Isla",
     description,
     url: "/games/tao",
-    images: ["/games/tao/jugar/arte/isla.jpg"],
+    images: ["/games/tao/capturas/cooperativo.webp"],
   },
 };
 
@@ -66,34 +67,35 @@ export default function TaoPage() {
             src="/games/tao/jugar/arte/isla.jpg"
             alt=""
             fill
-            preload
             sizes="100vw"
-            className="-z-20 object-cover object-[70%_40%]"
+            className="-z-20 object-cover object-top opacity-50"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#09090b] via-[#09090b]/80 to-[#09090b]/45 lg:bg-gradient-to-r lg:from-[#09090b] lg:via-[#09090b]/85 lg:to-transparent" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#09090b]/55 via-[#09090b]/85 to-[#09090b]" />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
-            <div className="max-w-xl">
-              <h1 className="font-display font-extrabold tracking-tight leading-[1.05] text-4xl sm:text-6xl text-white">
-                El Libro del Tao
-                <span className="block text-2xl sm:text-3xl text-[#bef264] mt-2">La Isla</span>
-              </h1>
-              <p className="mt-5 text-base sm:text-lg leading-relaxed text-zinc-200">
-                Combate de tinta y equilibrio para jugar con tus amigos. Crea una sala, comparte el enlace y entren de 2 a 4 jugadores, sin instalar nada.
-              </p>
-
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-14 sm:pb-20">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+              <div className="max-w-2xl">
+                <h1 className="font-display font-extrabold tracking-tight leading-[1.05] text-4xl sm:text-6xl text-white">
+                  El Libro del Tao: <span className="text-[#06e0da] whitespace-nowrap">La Isla</span>
+                </h1>
+                <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-200">
+                  Crea una sala, comparte el enlace y pelea con tus amigos. De 2 a 4 jugadores, sin instalar nada.
+                </p>
+              </div>
               <a
                 href={TAO_GAME_URL}
                 target="_blank"
-                className="mt-8 inline-flex w-full sm:w-auto items-center justify-center min-h-12 px-8 py-3.5 rounded-xl bg-[#bef264] text-[#09090b] text-sm font-extrabold hover:bg-white transition-colors"
+                className="shrink-0 inline-flex w-full sm:w-auto items-center justify-center min-h-14 px-10 rounded-xl bg-[#06e0da] text-[#09090b] text-base font-extrabold hover:bg-white transition-colors"
               >
-                Jugar en pestaña nueva ↗
+                Jugar ahora ↗
               </a>
+            </div>
 
-              <div className="mt-8 rounded-2xl border border-white/15 bg-[#0b0c10]/85 p-5">
-                <h2 className="text-sm font-bold text-white mb-3">¿Te invitaron a una sala?</h2>
-                <TaoInvite />
-              </div>
+            <TaoGallery />
+
+            <div className="mt-10 max-w-2xl rounded-2xl border border-white/15 bg-[#0b0c10]/85 p-5">
+              <h2 className="text-sm font-bold text-white mb-3">¿Te invitaron a una sala?</h2>
+              <TaoInvite />
             </div>
           </div>
         </section>
@@ -122,7 +124,7 @@ export default function TaoPage() {
               <ol className="space-y-4">
                 {STEPS.map((step, i) => (
                   <li key={step} className="flex gap-4 text-sm sm:text-base leading-relaxed text-zinc-300">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#bef264]/15 border border-[#bef264]/40 font-mono text-sm font-bold text-[#bef264]">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#06e0da]/15 border border-[#06e0da]/40 font-mono text-sm font-bold text-[#06e0da]">
                       {i + 1}
                     </span>
                     <span className="pt-0.5">{step}</span>
