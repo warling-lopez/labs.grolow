@@ -38,7 +38,7 @@ const MODES = [
 ];
 
 const STEPS = [
-  "Abre el juego, entra en Duelo privado o Cooperativo y elige guerrero.",
+  "Abre el juego, entra en Duelo privado o Cooperativo, pon tu nombre y elige guerrero.",
   "Pulsa Crear sala y después Copiar invitación. Manda el enlace a tus amigos.",
   "Cuando aparezcan todos en la lista, el anfitrión inicia el combate.",
 ];
@@ -149,6 +149,9 @@ export default function TaoPage() {
                 ))}
               </dl>
               <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+                Todos empiezan con estos mismos controles. En el juego, el menú Controles deja cambiarlos y ajustar la velocidad del ratón.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
                 Se juega mejor en computadora. En el teléfono aparecen botones táctiles, todavía en prueba.
               </p>
             </div>
