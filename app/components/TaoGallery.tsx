@@ -15,7 +15,7 @@ const SHOTS = [
   { file: "libro-del-tao", title: "Juicio del Libro del Tao: el Taoísta contra el Sabio de la Máscara Blanca" },
   { file: "dama-del-loto", title: "La Dama del Loto Inmortal" },
   { file: "en-combate", title: "Así se ve en combate" },
-  { file: "cuatro-guerreros", title: "Elige entre cuatro guerreros, el mundo y tu nombre" },
+  { file: "elige-tu-guerrero", title: "Elige entre cuatro guerreros, el mundo y tu nombre" },
 ];
 
 const src = (file: string) => `/games/tao/capturas/${file}.webp`;
