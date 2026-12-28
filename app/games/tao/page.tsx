@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "El Libro del Tao: La Isla",
     description,
     url: "/games/tao",
-    images: ["/games/tao/capturas/cooperativo.webp"],
+    images: ["/games/tao/capturas/tres-contra-el-coloso.webp"],
   },
 };
 
@@ -33,7 +33,7 @@ const MODES = [
   {
     title: "En solitario",
     players: "1 jugador",
-    text: "Cuatro mundos distintos, con sus oleadas y su jefe.",
+    text: "Cinco mundos distintos, con sus oleadas y su jefe.",
   },
 ];
 

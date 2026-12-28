@@ -4,14 +4,16 @@ import { useState } from "react";
 import Image from "next/image";
 
 const SHOTS = [
-  { file: "cooperativo", title: "Bastión del Sello Bagua: tres jugadores contra el Guardián Acorazado de Jade" },
-  { file: "mundo-cielo", title: "Ruinas del Cielo Partido: una oleada en la nieve" },
-  { file: "mundo-claustro", title: "Claustro de las Mil Hojas: pelea bajo la luna" },
-  { file: "mundo-loto", title: "Altar del Loto Inmortal: pociones y enemigos por toda la isla" },
-  { file: "mundo-volcan", title: "Bastión del Sello Bagua: el cráter del volcán" },
-  { file: "jefe-hojas", title: "El General de las Mil Hojas" },
-  { file: "jefe-sabio", title: "El Sabio de la Máscara Blanca" },
-  { file: "guerreros", title: "Elige guerrero, mundo y nombre" },
+  { file: "tres-contra-el-coloso", title: "Cooperativo: tres jugadores contra el Guardián Acorazado de Jade" },
+  { file: "yura", title: "Yura, la Hoja de Escarcha, en el Patio de la Luna Helada" },
+  { file: "rugido-oni", title: "Rugido del Condenado: el Samurái invoca a un oni de fuego" },
+  { file: "isla-abierta", title: "Mundo abierto: la isla de Hokkaido" },
+  { file: "dragon-de-marea", title: "Dragón de Marea Negra: la Asesina en el Claustro de las Mil Hojas" },
+  { file: "manada-de-lobos", title: "Una manada de lobos y un tengu en las afueras de Hokkaido" },
+  { file: "libro-del-tao", title: "Juicio del Libro del Tao: el Taoísta contra el Sabio de la Máscara Blanca" },
+  { file: "dama-del-loto", title: "La Dama del Loto Inmortal" },
+  { file: "en-combate", title: "Así se ve en combate" },
+  { file: "elige-guerrero", title: "Elige guerrero, mundo y nombre" },
 ];
 
 const src = (file: string) => `/games/tao/capturas/${file}.webp`;

@@ -57,7 +57,7 @@ export default function LabsHomePage() {
                 >
                   <div className="relative aspect-video">
                     <Image
-                      src="/games/tao/capturas/cooperativo.webp"
+                      src="/games/tao/capturas/tres-contra-el-coloso.webp"
                       alt="Tres jugadores pelean contra el Guardián Acorazado de Jade"
                       fill
                       preload
@@ -66,7 +66,7 @@ export default function LabsHomePage() {
                     />
                   </div>
                   <div className="grid grid-cols-3 gap-1 pt-1">
-                    {["mundo-cielo", "mundo-claustro", "mundo-loto"].map((shot) => (
+                    {["yura", "rugido-oni", "isla-abierta"].map((shot) => (
                       <div key={shot} className="relative aspect-video">
                         <Image
                           src={`/games/tao/capturas/${shot}.webp`}
