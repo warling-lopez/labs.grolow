@@ -60,6 +60,7 @@ const CONTROLS = [
   ["Abrir la bolsa", "B"],
   ["Hablar, abrir cofres y encender sellos", "G"],
   ["Beber una calabaza", "H"],
+  ["Ver las misiones", "N"],
   ["Cámara libre", "P"],
   ["Liberar el cursor", "Esc"],
 ];
@@ -157,7 +158,7 @@ export default function TaoPage() {
                 ))}
               </dl>
               <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-                Todos empiezan con estos mismos controles. En el juego, el menú Controles deja cambiarlos y ajustar la velocidad del ratón.
+                Todos empiezan con estos mismos controles. En el juego, el menú Configuración deja cambiarlos, y también el volumen de cada sonido y el tamaño de los botones.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
                 También se juega en el teléfono, con sus propios botones. Desde el menú del juego puedes guardarlo en la pantalla de inicio y abrirlo sin las barras del navegador.
