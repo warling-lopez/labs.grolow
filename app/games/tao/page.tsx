@@ -33,7 +33,7 @@ const MODES = [
   {
     title: "Aventura",
     players: "1 jugador",
-    text: "Una isla abierta con pueblo, misiones, niveles y mazmorras: cuevas, ruinas y trampas que te tragan sin avisar.",
+    text: "Una isla abierta con pueblo, misiones, niveles, mazmorras y botín que te pones, mejoras o vendes en la herrería.",
   },
   {
     title: "Desafío rápido",
@@ -58,6 +58,7 @@ const CONTROLS = [
   ["Salto doble", "Espacio dos veces"],
   ["Cambiar objetivo", "Tab"],
   ["Hablar y encender sellos", "G"],
+  ["Abrir la bolsa", "B"],
   ["Cámara libre", "P"],
   ["Liberar el cursor", "Esc"],
 ];
