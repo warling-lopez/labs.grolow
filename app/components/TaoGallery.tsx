@@ -5,20 +5,20 @@ import Image from "next/image";
 
 const SHOTS = [
   { file: "tres-contra-el-coloso", title: "Cooperativo: tres jugadores contra el Guardián Acorazado de Jade" },
-  { file: "invocadora", title: "La Invocadora y su ejército de espíritus" },
-  { file: "yura", title: "Yura, la Hoja de Escarcha, en el Patio de la Luna Helada" },
-  { file: "rugido-oni", title: "Rugido del Condenado: el Samurái invoca a un oni de fuego" },
+  { file: "elige-tu-clase", title: "Abre un rollo y elige tu clase" },
+  { file: "diez-rostros", title: "Diez rostros, peinados y ropas para tu guerrero" },
   { file: "isla-abierta", title: "Mundo abierto: la isla de Hokkaido" },
-  { file: "dragon-de-marea", title: "Dragón de Marea Negra: la Asesina en el Claustro de las Mil Hojas" },
+  { file: "la-invocadora", title: "La Invocadora y las criaturas de sus pactos" },
+  { file: "rugido-oni", title: "Rugido del Condenado: el Samurái llama a un oni de fuego" },
+  { file: "en-combate", title: "Así se ve en combate, contra la Dama del Loto Inmortal" },
+  { file: "vestidor", title: "El vestidor: cambia rostro, cabello, sombrero y ropa" },
+  { file: "yura", title: "Yura, la Hoja de Escarcha, en el Patio de la Luna Helada" },
   { file: "manada-de-lobos", title: "Una manada de lobos y un tengu en las afueras de Hokkaido" },
+  { file: "dragon-de-marea", title: "Dragón de Marea Negra: la Asesina en el Claustro de las Mil Hojas" },
   { file: "taberna-del-umbral", title: "La Taberna del Umbral: contratos, equipo y portales en el mundo de Yomi" },
-  { file: "libro-del-tao", title: "Juicio del Libro del Tao: el Taoísta contra el Sabio de la Máscara Blanca" },
-  { file: "dama-del-loto", title: "La Dama del Loto Inmortal" },
-  { file: "en-combate", title: "Así se ve en combate" },
-  { file: "elige-tu-guerrero", title: "Elige entre cuatro guerreros, el mundo y tu nombre" },
 ];
 
-const src = (file: string) => `/games/tao/capturas/${file}.webp`;
+const src = (file: string) => `/games/tao/fotos/${file}.webp`;
 
 export default function TaoGallery() {
   const [index, setIndex] = useState(0);

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "El Libro del Tao: La Isla",
     description,
     url: "/games/tao",
-    images: ["/games/tao/capturas/tres-contra-el-coloso.webp"],
+    images: [{ url: "/games/tao/fotos/compartir.jpg", width: 1200, height: 630 }],
   },
 };
 
@@ -43,7 +43,7 @@ const MODES = [
 ];
 
 const STEPS = [
-  "Abre el juego, entra en Duelo privado o Cooperativo, pon tu nombre y elige guerrero y mundo.",
+  "Abre el juego, elige tu clase y pon tu nombre. Después entra en Duelo privado o Cooperativo y elige el mundo.",
   "Pulsa Crear sala y después Copiar invitación. Manda el enlace a tus amigos.",
   "Cuando aparezcan todos en la lista, el anfitrión inicia el combate.",
 ];

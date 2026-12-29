@@ -34,11 +34,11 @@ export const GAMES: GameEntry[] = [
   {
     code: "GAME-02",
     slug: "tao",
-    image: "/games/tao/capturas/tres-contra-el-coloso.webp",
+    image: "/games/tao/fotos/tres-contra-el-coloso.webp",
     title: "El Libro del Tao: La Isla",
     tagline: "Combate multijugador de tinta y equilibrio para 2 a 4 amigos.",
     description:
-      "Crea una sala privada, comparte el enlace y elige: duelo entre amigos o cooperativo contra un jefe. También se puede jugar en solitario en cinco santuarios.",
+      "Elige tu clase abriendo un rollo y sal a una isla abierta con misiones, mazmorras y jefes. Con amigos: duelos privados o cooperativo, con solo compartir un enlace.",
     status: "playable",
     statusLabel: "Jugable ahora",
     engine: "Babylon.js · WebGL 2",
