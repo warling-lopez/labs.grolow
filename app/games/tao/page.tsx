@@ -33,7 +33,7 @@ const MODES = [
   {
     title: "Aventura",
     players: "1 jugador",
-    text: "Una isla abierta con una historia de cinco capítulos y tres finales, pueblo, misiones, mazmorras y botín para tu guerrero.",
+    text: "Una isla abierta con historia, misiones, mazmorras, cofres nuevos cada día y un evento del mundo a cada hora en punto.",
   },
   {
     title: "Desafío rápido",
