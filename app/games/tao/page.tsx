@@ -31,7 +31,12 @@ const MODES = [
     text: "Cuatro oleadas de enemigos, cada vez más grandes según cuántos sean, y al final los jefes.",
   },
   {
-    title: "En solitario",
+    title: "Aventura",
+    players: "1 jugador",
+    text: "Una isla abierta con pueblo, misiones, niveles y mazmorras: cuevas, ruinas y trampas que te tragan sin avisar.",
+  },
+  {
+    title: "Desafío rápido",
     players: "1 jugador",
     text: "Cinco mundos distintos, con sus oleadas y su jefe.",
   },
@@ -52,6 +57,7 @@ const CONTROLS = [
   ["Impulso", "Mayús o E"],
   ["Salto doble", "Espacio dos veces"],
   ["Cambiar objetivo", "Tab"],
+  ["Hablar y encender sellos", "G"],
   ["Cámara libre", "P"],
   ["Liberar el cursor", "Esc"],
 ];
