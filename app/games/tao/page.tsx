@@ -33,7 +33,7 @@ const MODES = [
   {
     title: "Aventura",
     players: "1 jugador",
-    text: "Una isla abierta con historia, misiones, mazmorras, cofres nuevos cada día y un evento del mundo a cada hora en punto.",
+    text: "Una isla abierta con historia, misiones, mazmorras, cofres nuevos cada día, eventos a cada hora en punto, día y noche, y títulos ocultos por descubrir.",
   },
   {
     title: "Desafío rápido",
