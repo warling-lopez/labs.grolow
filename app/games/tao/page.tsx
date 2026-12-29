@@ -109,9 +109,9 @@ export default function TaoPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-14 sm:space-y-20">
           <section>
             <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight mb-7">
-              Tres formas de jugar
+              Cuatro formas de jugar
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {MODES.map((m) => (
                 <article key={m.title} className="labs-card rounded-2xl p-6">
                   <p className="font-mono text-xs text-[#06e0da] mb-2">{m.players}</p>
