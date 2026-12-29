@@ -42,7 +42,7 @@ export const GAMES: GameEntry[] = [
     status: "playable",
     statusLabel: "Jugable ahora",
     engine: "Babylon.js · WebGL 2",
-    platform: "Escritorio · táctil en prueba",
+    platform: "Escritorio y teléfono",
     href: "/games/tao",
     tags: ["Multijugador", "Cooperativo", "PvP", "3D"],
   },

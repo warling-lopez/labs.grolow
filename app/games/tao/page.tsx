@@ -33,7 +33,7 @@ const MODES = [
   {
     title: "Aventura",
     players: "1 jugador",
-    text: "Una isla abierta con historia, misiones, mazmorras, cofres nuevos cada día, eventos a cada hora en punto, día y noche, y títulos ocultos por descubrir.",
+    text: "Una isla abierta con historia, misiones, mazmorras con guardián y cofre, eventos a cada hora en punto, día y noche, y títulos ocultos por descubrir.",
   },
   {
     title: "Desafío rápido",
@@ -160,7 +160,7 @@ export default function TaoPage() {
                 Todos empiezan con estos mismos controles. En el juego, el menú Controles deja cambiarlos y ajustar la velocidad del ratón.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                Se juega mejor en computadora. En el teléfono aparecen botones táctiles, todavía en prueba.
+                También se juega en el teléfono, con sus propios botones. Desde el menú del juego puedes guardarlo en la pantalla de inicio y abrirlo sin las barras del navegador.
               </p>
             </div>
           </section>
