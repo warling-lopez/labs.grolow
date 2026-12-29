@@ -23,7 +23,7 @@ const MODES = [
   {
     title: "Duelo privado",
     players: "2 a 4 jugadores",
-    text: "Dos juegan uno contra uno, tres pelean todos contra todos y cuatro se reparten en dos equipos.",
+    text: "Dos juegan uno contra uno, tres pelean todos contra todos y cuatro se reparten en dos equipos. Cada uno pelea con el nivel, los puntos y el equipo que consiguió en la isla.",
   },
   {
     title: "Cooperativo",
