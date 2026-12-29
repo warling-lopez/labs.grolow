@@ -57,8 +57,9 @@ const CONTROLS = [
   ["Impulso", "Mayús o E"],
   ["Salto doble", "Espacio dos veces"],
   ["Cambiar objetivo", "Tab"],
-  ["Hablar y encender sellos", "G"],
   ["Abrir la bolsa", "B"],
+  ["Hablar, abrir cofres y encender sellos", "G"],
+  ["Beber una calabaza", "H"],
   ["Cámara libre", "P"],
   ["Liberar el cursor", "Esc"],
 ];
